@@ -7,6 +7,10 @@ Honesty contract:
 - Inputs are measurements you supply (hours, utilization) or files we actually counted. Nothing is invented.
 - This is the accounting layer; [szl-energy-attest](https://github.com/szl-holdings/szl-energy-attest) is the estate's measurement layer (NVML joules). When available, its measured joules should replace the TDP estimate.
 
+## Scope and data boundary
+
+The repository's non-clinical status is UNKNOWN, and the excerpt states no patient-data, PHI, or synthetic-only boundary. Carbon accounting uses supplied measurements such as hours and utilization or files actually counted. TDP, PUE, and grid factors are disclosed estimates printed in every receipt; when available, measured joules from szl-energy-attest should replace the TDP estimate.
+
 ## Install
 
 ```bash
@@ -33,6 +37,13 @@ szl-cpnl report --census census.json --hours 10 --gpu h100 --utilization 0.8 --r
 ## Estate wiring
 
 Registered in szl_router (see szl_router.yaml): assistant route szl-nemotron, governance review by Kimi Pro. Proposed by Nemotron (nemotron-3-ultra:cloud, dt25 lap).
+
+## What this is NOT
+
+- It is not the estate measurement layer; szl-energy-attest is the measurement layer for NVML joules.
+- It does not treat TDP, PUE, or grid factors as hidden constants; they are disclosed estimates printed in every receipt.
+- It does not invent inputs; hours and utilization are supplied, and census inputs are files actually counted.
+- The TDP estimate is not retained when measured joules are available; szl-energy-attest measured joules should replace it.
 
 ## License
 
